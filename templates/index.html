@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Center content vertically and horizontally */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center; /* horizontal center */
+            align-items: center;     /* vertical center */
+        }
+
+        /* Black transparent box */
+        .overlay {
+            background: rgba(0, 0, 0, 0.7); /* black with transparency */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* Make textarea bigger */
+        textarea {
+            width: 100%;
+            max-width: 500px; /* optional max width */
+            height: 150px;    /* bigger height */
+            padding: 10px;
+            font-size: 16px;
+            resize: vertical; /* allow vertical resize */
+        }
+
+        /* Optional: white text inside overlay */
+        .overlay h1, .overlay p {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="card">
+            <h1>💬 Feedback Sentiment Analyzer</h1>
+            <p>Upload your feedback file OR type comments directly below.</p>
+            
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <!-- Textarea for typing comments -->
+                <textarea name="comment_text" placeholder="Type or paste your comments here..."></textarea>
+                
+                <p style="margin: 10px 0;">OR</p>
+                
+                <!-- File upload -->
+                <input type="file" name="file" accept=".csv,.xlsx,.xls,.txt">
+                
+                <br><br>
+                <!-- Submit button -->
+                <button type="submit">Analyze Feedback</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

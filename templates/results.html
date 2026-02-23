@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Positive Comments</h1>
+
+        <div class="comments-grid">
+            {% for c in pos_comments %}
+            <div class="comment-card">
+                <p>{{ c }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2>Visualizations</h2>
+        <div class="images">
+            <img src="{{ url_for('static', filename='positive_wordcloud.png') }}" alt="WordCloud">
+            <img src="{{ url_for('static', filename='sentiment_bar.png') }}" alt="Bar Chart">
+        </div>
+
+        <h2>Download CSV</h2>
+        <div class="download-buttons">
+            <a href="/download/positive" class="btn green">Positive</a>
+            <a href="/download/negative" class="btn red">Negative</a>
+            <a href="/download/neutral" class="btn gray">Neutral</a>
+        </div>
+
+        <a href="/" class="back-btn">⬅ Back</a>
+    </div>
+</body>
+</html>
